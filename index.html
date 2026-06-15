@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>충북지역본부 업무 포털</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --navy: #002C5F;
+  --navy-light: #0f4c8a;
+  --sky: #00AAD2;
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --border: #E0E3E8;
+  --text-primary: #111827;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* ── 헤더 ── */
+header {
+  background: var(--navy);
+  padding: 0 48px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.header-brand .logo-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.header-brand .divider {
+  width: 1px;
+  height: 12px;
+  background: rgba(255,255,255,.25);
+}
+.header-brand .dept {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255,255,255,.55);
+  letter-spacing: .04em;
+}
+.header-date {
+  font-size: 11px;
+  color: rgba(255,255,255,.4);
+  letter-spacing: .04em;
+  font-weight: 300;
+}
+
+/* ── 메인 ── */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 52px 32px 80px;
+}
+
+/* ── 페이지 타이틀 ── */
+.page-title {
+  margin-bottom: 40px;
+}
+.page-title h1 {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: -.03em;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.page-title p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* ── 섹션 레이블 ── */
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── 카드 그리드 ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 44px;
+}
+
+.site-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 24px 24px;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  position: relative;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+  cursor: pointer;
+  overflow: hidden;
+}
+.site-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--sky);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .2s ease;
+}
+.site-card:hover {
+  border-color: #c0ccd8;
+  box-shadow: 0 4px 16px rgba(0,44,95,.08);
+  transform: translateY(-2px);
+}
+.site-card:hover::before {
+  transform: scaleY(1);
+}
+
+.card-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: -.02em;
+}
+.card-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-visit {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+.card-arrow {
+  font-size: 13px;
+  color: var(--sky);
+  font-weight: 700;
+  transition: transform .18s;
+}
+.site-card:hover .card-arrow {
+  transform: translateX(3px);
+}
+
+/* ── 공지사항 ── */
+.notice-section {}
+.notice-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.notice-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.notice-header span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: .02em;
+}
+.notice-edit-btn {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background .15s, color .15s;
+  display: none;
+}
+.notice-edit-btn:hover {
+  background: var(--bg);
+  color: var(--navy);
+}
+.notice-edit-btn.visible { display: block; }
+.notice-body {
+  padding: 16px 20px;
+  min-height: 64px;
+}
+.notice-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-weight: 400;
+  white-space: pre-wrap;
+}
+.notice-empty {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+.notice-textarea {
+  width: 100%;
+  min-height: 80px;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.7;
+  resize: vertical;
+  background: transparent;
+}
+.notice-actions {
+  padding: 10px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  display: none;
+}
+.notice-actions.visible { display: flex; }
+.btn-save {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--navy);
+  border: none;
+  border-radius: 5px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .15s;
+}
+.btn-save:hover { background: var(--navy-light); }
+.btn-cancel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ── 푸터 ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+footer span {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 300;
+  letter-spacing: .04em;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <span class="logo-text">Hyundai Motor</span>
+    <span class="divider"></span>
+    <span class="dept">충북지역본부</span>
+  </div>
+  <span class="header-date" id="header-date"></span>
+</header>
+
+<main>
+  <div class="page-title">
+    <h1>업무 포털</h1>
+    <p>충북지역본부 주요 시스템을 한 곳에서 바로 이동합니다.</p>
+  </div>
+
+  <div class="section-label">바로가기</div>
+  <div class="card-grid">
+
+    <a class="site-card" href="https://cbbp6.vercel.app" target="_blank" onclick="recordVisit('campaign')">
+      <div class="card-label">Campaign</div>
+      <div class="card-title">캠페인 현황</div>
+      <div class="card-desc">월드컵 예선·전반전, 재고 맞수, 계약 Spot 실시간 현황</div>
+      <div class="card-footer">
+        <span class="card-visit" id="visit-campaign">방문 기록 없음</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="site-card" href="https://web-production-cbe63.up.railway.app" target="_blank" onclick="recordVisit('register')">
+      <div class="card-label">Registration</div>
+      <div class="card-title">등록 현황</div>
+      <div class="card-desc">차량 등록 현황 및 거점별 실적 조회</div>
+      <div class="card-footer">
+        <span class="card-visit" id="visit-register">방문 기록 없음</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="site-card" href="https://hyundai-search.vercel.app" target="_blank" onclick="recordVisit('inventory')">
+      <div class="card-label">Inventory</div>
+      <div class="card-title">조건재고 조회</div>
+      <div class="card-desc">지점·대리점별 조건재고 현황 및 차종 검색</div>
+      <div class="card-footer">
+        <span class="card-visit" id="visit-inventory">방문 기록 없음</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="notice-section">
+    <div class="section-label" style="display:flex;justify-content:space-between;align-items:center;">
+      <span>공지사항</span>
+      <button class="notice-edit-btn" id="notice-edit-btn" onclick="startEdit()">편집</button>
+    </div>
+    <div class="notice-box">
+      <div class="notice-body" id="notice-body">
+        <div class="notice-empty" id="notice-empty">등록된 공지사항이 없습니다.</div>
+        <div class="notice-text" id="notice-text" style="display:none;"></div>
+        <textarea class="notice-textarea" id="notice-textarea" style="display:none;" placeholder="공지사항을 입력하세요."></textarea>
+      </div>
+      <div class="notice-actions" id="notice-actions">
+        <button class="btn-cancel" onclick="cancelEdit()">취소</button>
+        <button class="btn-save" onclick="saveNotice()">저장</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Hyundai Motor · Chungbuk Regional HQ · 2026</span>
+  <span id="footer-admin"></span>
+</footer>
+
+<script>
+const PORTAL_SK = 'cbbp_portal_v1';
+const ADMIN_PW = 'hmc2026'; // 간단한 관리자 비밀번호
+
+// ── 날짜 표시 ──
+function updateDate() {
+  const now = new Date();
+  const opts = { year:'numeric', month:'long', day:'numeric', weekday:'short' };
+  document.getElementById('header-date').textContent =
+    now.toLocaleDateString('ko-KR', opts);
+}
+updateDate();
+
+// ── 방문 기록 ──
+function recordVisit(key) {
+  const now = new Date().toLocaleString('ko-KR', {month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  localStorage.setItem('portal_visit_' + key, now);
+}
+function loadVisits() {
+  ['campaign','register','inventory'].forEach(key => {
+    const t = localStorage.getItem('portal_visit_' + key);
+    const el = document.getElementById('visit-' + key);
+    if (el && t) el.textContent = '마지막 방문 ' + t;
+  });
+}
+loadVisits();
+
+// ── 관리자 모드 ──
+let isAdmin = false;
+let clickCount = 0, clickTimer = null;
+
+document.querySelector('footer span').addEventListener('click', () => {
+  clickCount++;
+  if (clickTimer) clearTimeout(clickTimer);
+  if (clickCount >= 5) {
+    clickCount = 0;
+    if (!isAdmin) {
+      const pw = prompt('관리자 비밀번호를 입력하세요.');
+      if (pw === ADMIN_PW) {
+        isAdmin = true;
+        document.getElementById('notice-edit-btn').classList.add('visible');
+        document.getElementById('footer-admin').textContent = '관리자 모드';
+      }
+    } else {
+      isAdmin = false;
+      document.getElementById('notice-edit-btn').classList.remove('visible');
+      document.getElementById('footer-admin').textContent = '';
+    }
+    return;
+  }
+  clickTimer = setTimeout(() => { clickCount = 0; }, 2000);
+});
+
+// ── 공지사항 ──
+function loadNotice() {
+  const text = localStorage.getItem(PORTAL_SK + '_notice');
+  if (text) {
+    document.getElementById('notice-empty').style.display = 'none';
+    document.getElementById('notice-text').style.display = 'block';
+    document.getElementById('notice-text').textContent = text;
+  }
+}
+function startEdit() {
+  const current = localStorage.getItem(PORTAL_SK + '_notice') || '';
+  document.getElementById('notice-textarea').value = current;
+  document.getElementById('notice-empty').style.display = 'none';
+  document.getElementById('notice-text').style.display = 'none';
+  document.getElementById('notice-textarea').style.display = 'block';
+  document.getElementById('notice-actions').classList.add('visible');
+}
+function cancelEdit() {
+  document.getElementById('notice-textarea').style.display = 'none';
+  document.getElementById('notice-actions').classList.remove('visible');
+  loadNotice();
+  if (!localStorage.getItem(PORTAL_SK + '_notice')) {
+    document.getElementById('notice-empty').style.display = 'block';
+  }
+}
+function saveNotice() {
+  const text = document.getElementById('notice-textarea').value.trim();
+  if (text) {
+    localStorage.setItem(PORTAL_SK + '_notice', text);
+  } else {
+    localStorage.removeItem(PORTAL_SK + '_notice');
+  }
+  cancelEdit();
+}
+loadNotice();
+</script>
+</body>
+</html>
